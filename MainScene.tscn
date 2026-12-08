@@ -1,0 +1,99 @@
+[gd_scene load_steps=13 format=3 uid="uid://dq0xb3y7jmke2"]
+
+[ext_resource type="Script" uid="uid://bvurba4br8twr" path="res://spectrum_analyzer_framework.gd" id="1_x4av3"]
+[ext_resource type="AudioStream" uid="uid://c4lkopxhfltvm" path="res://song.ogg" id="2_x4av3"]
+[ext_resource type="Script" uid="uid://doknfht8pmmap" path="res://player.gd" id="3_rpqi1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rpqi1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxrcv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4av3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_x4av3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_x4av3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpqi1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf2cd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a814b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5crlr"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="SpectrumAnalyzerFramework" type="Node2D" parent="."]
+script = ExtResource("1_x4av3")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="SpectrumAnalyzerFramework"]
+stream = ExtResource("2_x4av3")
+
+[node name="Player" type="CharacterBody2D" parent="SpectrumAnalyzerFramework"]
+script = ExtResource("3_rpqi1")
+
+[node name="MeshPlayer" type="MeshInstance2D" parent="SpectrumAnalyzerFramework/Player"]
+scale = Vector2(10, 10)
+mesh = SubResource("BoxMesh_rpqi1")
+
+[node name="CollisionPlayer" type="CollisionShape2D" parent="SpectrumAnalyzerFramework/Player"]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_uxrcv")
+
+[node name="EnemyArea" type="Area2D" parent="SpectrumAnalyzerFramework"]
+position = Vector2(50, 20)
+
+[node name="CollisionEnemy" type="CollisionShape2D" parent="SpectrumAnalyzerFramework/EnemyArea"]
+scale = Vector2(0.05, 0.05)
+shape = SubResource("RectangleShape2D_x4av3")
+
+[node name="Enemy" type="MeshInstance2D" parent="SpectrumAnalyzerFramework/EnemyArea"]
+mesh = SubResource("BoxMesh_x4av3")
+
+[node name="Borders" type="StaticBody2D" parent="SpectrumAnalyzerFramework"]
+
+[node name="BorderUp" type="MeshInstance2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(0, -60)
+scale = Vector2(230, 10)
+mesh = SubResource("QuadMesh_x4av3")
+
+[node name="CollisionUp" type="CollisionShape2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(0, -60)
+scale = Vector2(10, 0.5)
+shape = SubResource("RectangleShape2D_rpqi1")
+
+[node name="BorderDown" type="MeshInstance2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(0, 60)
+scale = Vector2(230, 10)
+mesh = SubResource("QuadMesh_x4av3")
+
+[node name="CollisionDown" type="CollisionShape2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(0, 60)
+scale = Vector2(10, 0.5)
+shape = SubResource("RectangleShape2D_rf2cd")
+
+[node name="BorderLeft" type="MeshInstance2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(-100, 0)
+scale = Vector2(30, 110)
+mesh = SubResource("QuadMesh_x4av3")
+
+[node name="CollisionLeft" type="CollisionShape2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(-95, 0)
+scale = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_a814b")
+
+[node name="BorderRight" type="MeshInstance2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(100, -5.96046e-08)
+scale = Vector2(30, 110)
+mesh = SubResource("QuadMesh_x4av3")
+
+[node name="CollisionRight" type="CollisionShape2D" parent="SpectrumAnalyzerFramework/Borders"]
+position = Vector2(95, 0)
+scale = Vector2(1, 6)
+shape = SubResource("RectangleShape2D_5crlr")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(5, 5)
+
+[connection signal="body_entered" from="SpectrumAnalyzerFramework/EnemyArea" to="SpectrumAnalyzerFramework" method="_on_enemy_area_body_entered"]
